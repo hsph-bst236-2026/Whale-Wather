@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Watchtower</title>
+<style>
+:root { --bg:#0d1117; --fg:#c9d1d9; --card:#161b22; --border:#30363d; }
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{ font-family:system-ui,sans-serif; background:var(--bg); color:var(--fg); padding:1rem; }
+header{ text-align:center; padding:1.5rem 0; }
+header h1{ font-size:1.8rem; color:#58a6ff; }
+header p{ font-size:0.85rem; opacity:0.7; }
+main{ max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:1.5rem; }
+section{ background:var(--card); border:1px solid var(--border); border-radius:8px; padding:1.25rem; }
+h2{ font-size:1.15rem; margin-bottom:0.75rem; color:#58a6ff; }
+h3{ font-size:0.95rem; margin-bottom:0.3rem; }
+table{ width:100%; border-collapse:collapse; font-size:0.85rem; }
+th,td{ padding:0.4rem 0.6rem; text-align:left; border-bottom:1px solid var(--border); }
+th{ color:#8b949e; font-weight:600; }
+.pos{ color:#2ecc71; } .neg{ color:#e74c3c; }
+.badge{ display:inline-block; padding:0.15rem 0.5rem; border-radius:4px; color:#fff; font-size:0.75rem; font-weight:700; }
+.heat-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(80px,1fr)); gap:6px; }
+.heat-cell{ border-radius:6px; padding:0.4rem; text-align:center; }
+.heat-sym{ display:block; font-weight:700; font-size:0.8rem; }
+.heat-pct{ font-size:0.7rem; }
+.bar-row{ display:flex; align-items:center; gap:0.5rem; margin-bottom:4px; }
+.bar-label{ width:50px; font-size:0.8rem; text-align:right; }
+.bar{ height:22px; border-radius:4px; color:#fff; font-size:0.7rem; display:flex; align-items:center; padding-left:6px; min-width:30px; }
+.spark-grid{ display:flex; flex-wrap:wrap; gap:1rem; }
+.spark-card{ background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:0.6rem; min-width:100px; flex:1; text-align:center; }
+.sparkline{ width:100%; height:30px; }
+footer{ text-align:center; padding:1rem 0; font-size:0.75rem; opacity:0.5; }
+@media(max-width:600px){ body{ padding:0.5rem; } header h1{ font-size:1.3rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Crypto Watchtower</h1>
+  <p>Last updated: 2026-02-10 14:22 UTC</p>
+</header>
+<main>
+  <section>
+    <h2>Alert Banner</h2>
+    <p>0 CRITICAL / 0 HIGH / 0 MEDIUM</p>
+    <ul><li>No alerts</li></ul>
+  </section>
+  <section>
+    <h2>Market Overview</h2>
+    <p>Monitoring <strong>50</strong> coins. No whale alerts at this time.</p>
+    <table>
+      <thead><tr><th>Symbol</th><th>Price</th><th>Mkt Cap</th><th>Vol 24h</th><th>24h %</th></tr></thead>
+      <tbody><tr><td>BTC</td><td>$69,368.00</td><td>$1,388.5B</td><td>$49.6B</td><td class="pos">+1.3%</td></tr>
+<tr><td>ETH</td><td>$2,029.95</td><td>$245.6B</td><td>$28.4B</td><td class="pos">+0.5%</td></tr>
+<tr><td>USDT</td><td>$1.00</td><td>$184.4B</td><td>$85.8B</td><td class="pos">+0.0%</td></tr>
+<tr><td>XRP</td><td>$1.42</td><td>$86.4B</td><td>$2.8B</td><td class="pos">+1.4%</td></tr>
+<tr><td>BNB</td><td>$624.88</td><td>$85.4B</td><td>$1.2B</td><td class="pos">+0.2%</td></tr>
+<tr><td>USDC</td><td>$1.00</td><td>$73.1B</td><td>$10.4B</td><td class="pos">+0.0%</td></tr>
+<tr><td>SOL</td><td>$84.74</td><td>$48.1B</td><td>$4.0B</td><td class="pos">+1.2%</td></tr>
+<tr><td>TRX</td><td>$0.28</td><td>$26.3B</td><td>$0.6B</td><td class="pos">+0.5%</td></tr>
+<tr><td>DOGE</td><td>$0.09</td><td>$15.7B</td><td>$0.9B</td><td class="neg">-0.4%</td></tr>
+<tr><td>FIGR_HELOC</td><td>$1.03</td><td>$15.5B</td><td>$0.0B</td><td class="pos">+1.4%</td></tr></tbody>
+    </table>
+  </section>
+  <section>
+    <h2>Price Heatmap</h2>
+    <div class="heat-grid"><div class="heat-cell" style="background:rgba(46,204,113,0.41)"><span class="heat-sym">ASTER</span><span class="heat-pct">+8.3%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.34)"><span class="heat-sym">M</span><span class="heat-pct">+6.9%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.29)"><span class="heat-sym">RAIN</span><span class="heat-pct">+5.8%</span></div>
+<div class="heat-cell" style="background:rgba(231,76,60,0.22)"><span class="heat-sym">HYPE</span><span class="heat-pct">-4.4%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.22)"><span class="heat-sym">SKY</span><span class="heat-pct">+4.4%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.22)"><span class="heat-sym">XMR</span><span class="heat-pct">+4.3%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.16)"><span class="heat-sym">ZEC</span><span class="heat-pct">+3.2%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.16)"><span class="heat-sym">LEO</span><span class="heat-pct">+3.1%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.11)"><span class="heat-sym">OKB</span><span class="heat-pct">+2.2%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.11)"><span class="heat-sym">HBAR</span><span class="heat-pct">+2.2%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.08)"><span class="heat-sym">CRO</span><span class="heat-pct">+1.6%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.07)"><span class="heat-sym">MNT</span><span class="heat-pct">+1.5%</span></div>
+<div class="heat-cell" style="background:rgba(231,76,60,0.07)"><span class="heat-sym">DOT</span><span class="heat-pct">-1.4%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.07)"><span class="heat-sym">XRP</span><span class="heat-pct">+1.4%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.07)"><span class="heat-sym">FIGR_HELOC</span><span class="heat-pct">+1.4%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.07)"><span class="heat-sym">BTC</span><span class="heat-pct">+1.3%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.06)"><span class="heat-sym">UNI</span><span class="heat-pct">+1.2%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.06)"><span class="heat-sym">SOL</span><span class="heat-pct">+1.2%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.05)"><span class="heat-sym">CC</span><span class="heat-pct">+1.1%</span></div>
+<div class="heat-cell" style="background:rgba(46,204,113,0.05)"><span class="heat-sym">BCH</span><span class="heat-pct">+1.0%</span></div></div>
+  </section>
+  <section>
+    <h2>Volume Spike Chart</h2>
+    <p>No volume data.</p>
+  </section>
+  <section>
+    <h2>7-Day Sparklines (Top 5 Alerts)</h2>
+    <div class="spark-grid"><p>No sparkline data available.</p></div>
+  </section>
+  <section>
+    <h2>Full Alert Table</h2>
+    <table>
+      <thead><tr><th>Symbol</th><th>Severity</th><th>Vol 1h</th><th>Vol 24h</th><th>Spike</th><th>Momentum</th><th>Triggers</th></tr></thead>
+      <tbody><tr><td colspan='7'>No alerts</td></tr></tbody>
+    </table>
+  </section>
+</main>
+<footer>
+  Data: CoinGecko API &middot; Refresh by re-running the pipeline
+</footer>
+</body>
+</html>
